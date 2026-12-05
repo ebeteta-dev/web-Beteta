@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 1 · La provisión óptima de un bien público · Economía Pública</title>
+<meta name="description" content="Economía Pública: la solución socialmente óptima para un bien público y la suma vertical de las valoraciones marginales.">
+<style>
+  :root {
+    --texto: #1f2328;
+    --suave: #57606a;
+    --linea: #d8dee4;
+    --fondo: #ffffff;
+    --panel: #f6f8fa;
+    --acento: #1f3a5f;
+    --a: #2f6db5;
+    --b: #c26a1b;
+    --soc: #1f3a5f;
+    --cmg: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--texto);
+    background: var(--fondo);
+  }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .contenedor { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  .migas { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .9rem; color: var(--suave); margin-bottom: 1.5rem; }
+  .migas a { color: var(--acento); }
+  .etiqueta { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin: 0 0 .35rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.5rem; font-weight: normal; color: var(--acento); }
+  h2 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--suave); margin: 0 0 1rem; font-weight: 600;
+  }
+  section { padding-top: 1.5rem; margin-top: 1.75rem; border-top: 1px solid var(--linea); }
+  p { margin: 0 0 1rem; }
+  .formula {
+    text-align: center; margin: 1.25rem 0; padding: .75rem; background: var(--panel); border-radius: 6px;
+    font-size: 1.15rem; overflow-x: auto;
+  }
+  .formula sub { font-size: .7em; }
+  a { color: var(--acento); }
+
+  /* Gráfico */
+  .grafico { border: 1px solid var(--linea); border-radius: 8px; padding: .75rem; background: var(--fondo); }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .5rem .25rem 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .85rem; color: var(--suave); }
+  .leyenda span { display: inline-flex; align-items: center; gap: .4rem; }
+  .muestra { width: 1.6rem; height: 0; border-top-width: 3px; border-top-style: solid; display: inline-block; }
+
+  .resultado {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem;
+    margin: 1rem 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .dato { background: var(--panel); border-radius: 6px; padding: .55rem .75rem; }
+  .dato small { display: block; color: var(--suave); font-size: .78rem; line-height: 1.3; }
+  .dato b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  .lectura { font-size: .98rem; background: var(--panel); border-left: 3px solid var(--acento); padding: .7rem .9rem; border-radius: 0 6px 6px 0; }
+
+  .controles { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 1rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  fieldset { border: 1px solid var(--linea); border-radius: 6px; margin: 0; padding: .6rem .85rem .8rem; min-width: 0; }
+  legend { font-weight: 600; font-size: .92rem; padding: 0 .3rem; }
+  .fila { margin-top: .45rem; }
+  .fila label { display: flex; justify-content: space-between; font-size: .88rem; color: var(--suave); }
+  .fila output { color: var(--texto); font-variant-numeric: tabular-nums; font-weight: 600; }
+  input[type=range] { width: 100%; height: 2rem; margin: 0; cursor: pointer; }
+  #f-a input { accent-color: var(--a); }
+  #f-b input { accent-color: var(--b); }
+  #f-c input { accent-color: var(--cmg); }
+  #f-c { grid-column: 1 / -1; }
+
+  .botones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  button {
+    font: inherit; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .92rem;
+    padding: .6rem 1rem; min-height: 2.75rem; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--acento); background: var(--fondo); color: var(--acento);
+  }
+  button:hover, button:focus-visible { background: var(--panel); }
+  button.activo { background: var(--acento); color: #fff; }
+  button.reset { border-color: var(--linea); color: var(--suave); }
+
+  ol.preguntas { padding-left: 1.3rem; margin: 0; }
+  ol.preguntas li { margin-bottom: .9rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--linea); color: var(--suave); font-size: .85rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 1.55rem; }
+    .controles { grid-template-columns: 1fr; }
+    .grafico { padding: .4rem; }
+    .botones button { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="contenedor">
+
+  <div class="migas"><a href="../index.html">Edmundo Beteta</a> · Economía Pública</div>
+
+  <p class="etiqueta">Economía Pública · Clase 1</p>
+  <h1>La provisión óptima de un bien público</h1>
+
+  <section id="explicacion" style="border-top:0; margin-top:0; padding-top:0;">
+    <h2>Explicación</h2>
+    <p>Un bien público puro tiene dos rasgos: es <strong>no rival</strong> (que una persona lo consuma no reduce lo que queda para las demás) y es <strong>no excluible</strong> (no se puede impedir que alguien lo aproveche). El alumbrado de una calle o la defensa nacional son ejemplos clásicos. Por la no rivalidad, cada unidad que se provee la consumen <em>todos a la vez</em>: la misma cantidad <em>G</em> está disponible para cada consumidor.</p>
+    <p>Esto cambia la forma de agregar las demandas. En un bien privado, la demanda de mercado es la <strong>suma horizontal</strong> de las demandas individuales: a cada precio se suman las cantidades. En un bien público la cantidad es común, así que lo que se suma es lo que cada uno estaría dispuesto a pagar por una unidad adicional. El beneficio marginal social es la <strong>suma vertical</strong> de las valoraciones marginales (las tasas marginales de sustitución entre el bien público y el bien privado) de los consumidores.</p>
+    <p>La cantidad socialmente óptima <em>G*</em> se alcanza cuando ese beneficio marginal social es igual al costo marginal de proveer el bien. Es la condición de Samuelson:</p>
+    <div class="formula">BMg<sub>A</sub>(G) + BMg<sub>B</sub>(G) = CMg(G) &nbsp;&nbsp;⇔&nbsp;&nbsp; TMS<sub>A</sub> + TMS<sub>B</sub> = CMg</div>
+    <p>En el óptimo, las valoraciones individuales no tienen por qué coincidir: cada consumidor puede valorar la última unidad de forma distinta, y lo que importa es que la <em>suma</em> cubra el costo. Por eso, si cada persona decidiera por su cuenta cuánto aportar igualando solo su propio beneficio marginal con el costo, la provisión quedaría por debajo de <em>G*</em>. Además, como nadie puede ser excluido, cada uno tiene incentivos a ocultar su verdadera valoración y dejar que otros paguen: es el problema del <strong>polizón</strong> (<em>free rider</em>), que justifica la intervención del Estado en la provisión de estos bienes.</p>
+  </section>
+
+  <section id="grafico">
+    <h2>Gráfico interactivo</h2>
+    <p class="sans" style="font-size:.95rem; color:var(--suave);">Mueve los deslizadores para cambiar el beneficio marginal de cada consumidor y observa cómo se forma la curva social y dónde queda el óptimo.</p>
+
+    <div class="grafico">
+      <svg id="svg" viewBox="0 0 440 380" role="img" aria-labelledby="svg-titulo svg-desc">
+        <title id="svg-titulo">Provisión óptima de un bien público</title>
+        <desc id="svg-desc">Curvas de beneficio marginal de dos consumidores, su suma vertical y el costo marginal; el óptimo está donde la suma vertical corta al costo marginal.</desc>
+      </svg>
+      <div class="leyenda" aria-hidden="true">
+        <span><i class="muestra" style="border-top-color:var(--a)"></i>BMg consumidor A</span>
+        <span><i class="muestra" style="border-top-color:var(--b)"></i>BMg consumidor B</span>
+        <span><i class="muestra" style="border-top-color:var(--soc); border-top-width:4px"></i>BMg social (A + B)</span>
+        <span><i class="muestra" style="border-top-color:var(--cmg); border-top-style:dashed"></i>Costo marginal</span>
+      </div>
+    </div>
+
+    <div class="resultado" aria-live="polite">
+      <div class="dato"><small>Cantidad óptima G*</small><b id="r-g">–</b></div>
+      <div class="dato"><small>CMg = BMg social en G*</small><b id="r-c">–</b></div>
+      <div class="dato"><small>BMg de A en G*</small><b id="r-a" style="color:var(--a)">–</b></div>
+      <div class="dato"><small>BMg de B en G*</small><b id="r-b" style="color:var(--b)">–</b></div>
+    </div>
+    <p class="lectura sans" id="lectura" aria-live="polite"></p>
+
+    <div class="controles">
+      <fieldset id="f-a">
+        <legend style="color:var(--a)">Consumidor A</legend>
+        <div class="fila">
+          <label for="aA">Valoración de la primera unidad <output id="oaA"></output></label>
+          <input type="range" id="aA" min="0" max="35" step="1">
+        </div>
+        <div class="fila">
+          <label for="bA">Pendiente (cuánto cae la valoración) <output id="obA"></output></label>
+          <input type="range" id="bA" min="0.5" max="4" step="0.1">
+        </div>
+      </fieldset>
+      <fieldset id="f-b">
+        <legend style="color:var(--b)">Consumidor B</legend>
+        <div class="fila">
+          <label for="aB">Valoración de la primera unidad <output id="oaB"></output></label>
+          <input type="range" id="aB" min="0" max="35" step="1">
+        </div>
+        <div class="fila">
+          <label for="bB">Pendiente (cuánto cae la valoración) <output id="obB"></output></label>
+          <input type="range" id="bB" min="0.5" max="4" step="0.1">
+        </div>
+      </fieldset>
+      <fieldset id="f-c">
+        <legend style="color:var(--cmg)">Costo marginal de provisión</legend>
+        <div class="fila">
+          <label for="c">Costo por unidad (constante) <output id="oc"></output></label>
+          <input type="range" id="c" min="1" max="50" step="1">
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="botones">
+      <button type="button" data-esc="1">Escenario 1: preferencias idénticas</button>
+      <button type="button" data-esc="2">Escenario 2: B valora poco el bien</button>
+      <button type="button" class="reset" data-esc="0">Restablecer</button>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas para discutir</h2>
+    <ol class="preguntas">
+      <li>En el escenario 1 ambos consumidores valoran igual el bien, y en el óptimo cada uno lo valora en la mitad del costo marginal. ¿Por qué la cantidad óptima es mayor que la que cualquiera de ellos elegiría por su cuenta? ¿Qué pasaría si se agregara un tercer consumidor idéntico?</li>
+      <li>En el escenario 2 la curva social tiene un quiebre y, en el óptimo, la valoración marginal de B es cero. ¿Significa eso que B no se beneficia del bien público? ¿Sería justo pedirle que financie parte de su provisión?</li>
+      <li>Para calcular <em>G*</em> el gobierno necesita conocer las valoraciones de A y B. Si les preguntara cuánto valoran el bien y cada uno pagara según lo que declara, ¿qué incentivos tendrían para responder con la verdad? ¿Cómo se relaciona esto con el problema del polizón?</li>
+    </ol>
+  </section>
+
+  <footer>Economía Pública · Edmundo Beteta Obreros · Pontificia Universidad Católica del Perú</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var ESCENARIOS = {
+    0: { aA: 20, bA: 1.0, aB: 16, bB: 0.8, c: 15 },   // situación base
+    1: { aA: 18, bA: 1.0, aB: 18, bB: 1.0, c: 18 },   // preferencias idénticas
+    2: { aA: 30, bA: 1.5, aB: 8,  bB: 1.0, c: 12 }    // B valora poco: óptimo en el tramo quebrado
+  };
+
+  // Geometría del gráfico (unidades del viewBox)
+  var W = 440, H = 380, M = { l: 50, r: 14, t: 16, b: 50 };
+  var XMAX = 30, YMAX = 60;
+  var pw = W - M.l - M.r, ph = H - M.t - M.b;
+  function px(g) { return M.l + g / XMAX * pw; }
+  function py(v) { return M.t + ph - v / YMAX * ph; }
+
+  var ids = ["aA", "bA", "aB", "bB", "c"];
+  var inp = {}, out = {};
+  ids.forEach(function (k) {
+    inp[k] = document.getElementById(k);
+    out[k] = document.getElementById("o" + k);
+  });
+  var svg = document.getElementById("svg");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+
+  function fmt(x, d) {
+    return x.toLocaleString("es-PE", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  // Beneficio marginal lineal, sin valores negativos
+  function bmg(a, b, g) { return Math.max(0, a - b * g); }
+
+  // Puntos de una curva, incluyendo los quiebres exactos
+  function camino(f, quiebres) {
+    var gs = [], g;
+    for (g = 0; g <= XMAX; g += 0.25) gs.push(g);
+    quiebres.forEach(function (q) { if (q > 0 && q < XMAX) gs.push(q); });
+    gs.sort(function (x, y) { return x - y; });
+    var d = "";
+    gs.forEach(function (g, i) {
+      var v = Math.min(f(g), YMAX + 5);
+      d += (i ? "L" : "M") + px(g).toFixed(2) + " " + py(v).toFixed(2);
+    });
+    return d;
+  }
+
+  // Resuelve BMg_A + BMg_B = c (la suma es decreciente en G)
+  function optimo(p) {
+    var soc = function (g) { return bmg(p.aA, p.bA, g) + bmg(p.aB, p.bB, g); };
+    if (soc(0) <= p.c) return 0;
+    var lo = 0, hi = Math.max(p.aA / p.bA, p.aB / p.bB);
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (soc(mid) > p.c) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function leer() {
+    var p = {};
+    ids.forEach(function (k) { p[k] = parseFloat(inp[k].value); });
+    return p;
+  }
+
+  function dibujar() {
+    var p = leer();
+    out.aA.textContent = "$" + fmt(p.aA, 0);
+    out.aB.textContent = "$" + fmt(p.aB, 0);
+    out.bA.textContent = fmt(p.bA, 1);
+    out.bB.textContent = fmt(p.bB, 1);
+    out.c.textContent = "$" + fmt(p.c, 0);
+
+    while (svg.lastChild && svg.lastChild.nodeName !== "desc") svg.removeChild(svg.lastChild);
+
+    // Cuadrícula y ejes
+    var gx, gy;
+    for (gy = 0; gy <= YMAX; gy += 10) {
+      el("line", { x1: M.l, x2: W - M.r, y1: py(gy), y2: py(gy), stroke: "#eef1f4" });
+      el("text", { x: M.l - 8, y: py(gy) + 4, "text-anchor": "end", "font-size": 15, fill: "#57606a" }, gy);
+    }
+    for (gx = 0; gx <= XMAX; gx += 5) {
+      el("line", { x1: px(gx), x2: px(gx), y1: M.t, y2: M.t + ph, stroke: "#eef1f4" });
+      el("text", { x: px(gx), y: M.t + ph + 20, "text-anchor": "middle", "font-size": 15, fill: "#57606a" }, gx);
+    }
+    el("line", { x1: M.l, x2: W - M.r, y1: M.t + ph, y2: M.t + ph, stroke: "#57606a", "stroke-width": 1.2 });
+    el("line", { x1: M.l, x2: M.l, y1: M.t, y2: M.t + ph, stroke: "#57606a", "stroke-width": 1.2 });
+    el("text", { x: M.l + pw / 2, y: H - 8, "text-anchor": "middle", "font-size": 16, fill: "#1f2328" }, "Cantidad de bien público (G)");
+    el("text", { x: 14, y: M.t + ph / 2, "text-anchor": "middle", "font-size": 16, fill: "#1f2328",
+                 transform: "rotate(-90 14 " + (M.t + ph / 2) + ")" }, "Dólares por unidad");
+
+    var zA = p.aA / p.bA, zB = p.aB / p.bB;
+    var fA = function (g) { return bmg(p.aA, p.bA, g); };
+    var fB = function (g) { return bmg(p.aB, p.bB, g); };
+    var fS = function (g) { return fA(g) + fB(g); };
+
+    // Recorte para que las curvas no salgan del área del gráfico
+    var defs = el("defs", {});
+    var cp = document.createElementNS(NS, "clipPath");
+    cp.setAttribute("id", "area");
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", M.l); r.setAttribute("y", M.t); r.setAttribute("width", pw); r.setAttribute("height", ph);
+    cp.appendChild(r); defs.appendChild(cp);
+    var gr = el("g", { "clip-path": "url(#area)" });
+    function enG(tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      gr.appendChild(e);
+      return e;
+    }
+
+    // Costo marginal
+    enG("line", { x1: px(0), x2: px(XMAX), y1: py(p.c), y2: py(p.c), stroke: "#b3261e", "stroke-width": 2.5, "stroke-dasharray": "7 5" });
+    // Curvas individuales y social
+    enG("path", { d: camino(fA, [zA]), fill: "none", stroke: "#2f6db5", "stroke-width": 2.5 });
+    enG("path", { d: camino(fB, [zB]), fill: "none", stroke: "#c26a1b", "stroke-width": 2.5 });
+    enG("path", { d: camino(fS, [zA, zB]), fill: "none", stroke: "#1f3a5f", "stroke-width": 4 });
+
+    // Óptimo
+    var g = optimo(p);
+    var vA = fA(g), vB = fB(g), vS = vA + vB;
+    if (g > 0) {
+      enG("line", { x1: px(g), x2: px(g), y1: py(Math.max(vS, p.c)), y2: M.t + ph, stroke: "#1f3a5f", "stroke-width": 1.2, "stroke-dasharray": "3 4" });
+      // Suma vertical: segmento de A (de 0 a vA) y de B (de vA a vS) sobre G*
+      enG("line", { x1: px(g) + 0.5, x2: px(g) + 0.5, y1: py(0), y2: py(vA), stroke: "#2f6db5", "stroke-width": 5, "stroke-opacity": 0.55 });
+      enG("line", { x1: px(g) + 0.5, x2: px(g) + 0.5, y1: py(vA), y2: py(vS), stroke: "#c26a1b", "stroke-width": 5, "stroke-opacity": 0.55 });
+      if (vA > 0) enG("circle", { cx: px(g), cy: py(vA), r: 4.5, fill: "#2f6db5", stroke: "#fff", "stroke-width": 1.5 });
+      if (vB > 0) enG("circle", { cx: px(g), cy: py(vB), r: 4.5, fill: "#c26a1b", stroke: "#fff", "stroke-width": 1.5 });
+      enG("circle", { cx: px(g), cy: py(p.c), r: 6.5, fill: "#1f3a5f", stroke: "#fff", "stroke-width": 2 });
+      var tx = px(g) + (g > XMAX * 0.7 ? -10 : 10);
+      el("text", { x: tx, y: py(p.c) - 12, "text-anchor": g > XMAX * 0.7 ? "end" : "start", "font-size": 16, "font-weight": 700, fill: "#1f3a5f" }, "Óptimo");
+      el("text", { x: px(g) + (g > XMAX * 0.7 ? -6 : 6), y: M.t + ph - 8, "text-anchor": g > XMAX * 0.7 ? "end" : "start", "font-size": 15, "font-weight": 700, fill: "#1f3a5f" }, "G* = " + fmt(g, 1));
+    }
+
+    // Etiquetas de las curvas en su intercepto
+    function etiqueta(v, txt, color, dy) {
+      if (v <= 0 || v > YMAX) return;
+      el("text", { x: px(0) + 6, y: py(v) + dy, "font-size": 15, "font-weight": 700, fill: color }, txt);
+    }
+    var sep = Math.abs(p.aA - p.aB) < 4;
+    etiqueta(p.aA, "A", "#2f6db5", sep && p.aA <= p.aB ? 14 : -5);
+    etiqueta(p.aB, "B", "#c26a1b", sep && p.aB < p.aA ? 14 : -5);
+    etiqueta(Math.min(p.aA + p.aB, YMAX - 1), "A + B", "#1f3a5f", 14);
+
+    // Resultados
+    document.getElementById("r-g").textContent = g > 0 ? fmt(g, 2) + " unid." : "0";
+    document.getElementById("r-c").textContent = "$" + fmt(p.c, 2);
+    document.getElementById("r-a").textContent = "$" + fmt(vA, 2);
+    document.getElementById("r-b").textContent = "$" + fmt(vB, 2);
+
+    var gAsolo = p.aA > p.c ? (p.aA - p.c) / p.bA : 0;
+    var gBsolo = p.aB > p.c ? (p.aB - p.c) / p.bB : 0;
+    var txt;
+    if (g === 0) {
+      txt = "El costo marginal ($" + fmt(p.c, 0) + ") supera la valoración conjunta de la primera unidad ($" + fmt(p.aA + p.aB, 0) +
+            "): no conviene proveer el bien público.";
+    } else {
+      txt = "En G* = " + fmt(g, 1) + " se cumple $" + fmt(vA, 2) + " (A) + $" + fmt(vB, 2) + " (B) = $" + fmt(vS, 2) +
+            ", igual al costo marginal. ";
+      if (vB === 0 || vA === 0) {
+        txt += "En el óptimo uno de los consumidores ya no valora una unidad adicional: la curva social coincide ahí con la del otro. ";
+      }
+      txt += "Si cada uno decidiera solo, igualando su propio BMg al costo, A elegiría " + fmt(gAsolo, 1) +
+             " y B " + fmt(gBsolo, 1) + " unidades";
+      if (Math.max(gAsolo, gBsolo) < g - 0.005) {
+        txt += ": ambos por debajo del óptimo.";
+      } else {
+        txt += ". Aquí " + (gAsolo >= gBsolo ? "A" : "B") + " elegiría por su cuenta la cantidad óptima, porque el otro consumidor no valora la última unidad; aun así, el otro se beneficia del bien sin pagar por él.";
+      }
+    }
+    document.getElementById("lectura").textContent = txt;
+  }
+
+  function aplicar(n) {
+    var e = ESCENARIOS[n];
+    ids.forEach(function (k) { inp[k].value = e[k]; });
+    document.querySelectorAll("button[data-esc]").forEach(function (b) {
+      b.classList.toggle("activo", b.getAttribute("data-esc") === String(n) && n !== 0);
+    });
+    dibujar();
+  }
+
+  ids.forEach(function (k) {
+    inp[k].addEventListener("input", function () {
+      document.querySelectorAll("button[data-esc]").forEach(function (b) { b.classList.remove("activo"); });
+      dibujar();
+    });
+  });
+  document.querySelectorAll("button[data-esc]").forEach(function (b) {
+    b.addEventListener("click", function () { aplicar(parseInt(b.getAttribute("data-esc"), 10)); });
+  });
+
+  aplicar(0);
+})();
+</script>
+</body>
+</html>
