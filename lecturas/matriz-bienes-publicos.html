@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz de literatura · Bienes públicos</title>
+<style>
+  :root { --texto:#1f2328; --suave:#57606a; --linea:#d8dee4; --panel:#f6f8fa; --acento:#1f3a5f; --marca:#fff3bf; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:.9rem; line-height:1.45; color:var(--texto); background:#fff; }
+  header { padding:1.25rem 1.25rem .5rem; max-width:110rem; margin:0 auto; }
+  .migas { font-size:.85rem; color:var(--suave); margin-bottom:.75rem; }
+  .migas a { color:var(--acento); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight:normal; color:var(--acento); font-size:1.6rem; margin:0 0 .35rem; }
+  .nota { color:var(--suave); margin:0 0 .25rem; max-width:60rem; }
+  .barra { position:sticky; top:0; z-index:3; background:#fff; border-bottom:1px solid var(--linea); }
+  .barra-in { max-width:110rem; margin:0 auto; padding:.6rem 1.25rem; display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; }
+  input[type=search], select { font:inherit; padding:.5rem .65rem; border:1px solid var(--linea); border-radius:6px; min-height:2.5rem; background:#fff; }
+  #buscar { flex:1 1 16rem; }
+  button { font:inherit; padding:.5rem .8rem; min-height:2.5rem; border-radius:6px; border:1px solid var(--linea); background:#fff; color:var(--acento); cursor:pointer; }
+  button:hover { background:var(--panel); }
+  label.chk { display:inline-flex; gap:.35rem; align-items:center; color:var(--suave); }
+  #cuenta { color:var(--suave); margin-left:auto; }
+  main { max-width:110rem; margin:0 auto; padding:.75rem 1.25rem 3rem; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:.55rem .6rem; border-bottom:1px solid var(--linea); overflow-wrap:anywhere; }
+  thead th { background:var(--panel); position:sticky; top:3.6rem; z-index:2; font-weight:600; font-size:.82rem; }
+  thead th button { all:unset; cursor:pointer; display:flex; gap:.3rem; align-items:center; }
+  thead th button:focus-visible { outline:2px solid var(--acento); }
+  .flecha { color:var(--suave); font-size:.75rem; }
+  tr.filtros th { top:6.2rem; padding:.3rem .4rem; background:#fff; }
+  tr.filtros input { width:100%; font:inherit; font-size:.8rem; padding:.3rem .4rem; border:1px solid var(--linea); border-radius:4px; }
+  col.c-aut { width:12%; } col.c-preg { width:15%; } col.c-met { width:11%; } col.c-dat { width:13%; }
+  col.c-hall { width:17%; } col.c-cita { width:24%; } col.c-pag { width:8%; }
+  .titulo { display:block; color:var(--suave); font-size:.8rem; margin-top:.25rem; font-style:italic; }
+  .cita { font-family: Georgia, "Times New Roman", serif; font-size:.92rem; }
+  .nolodice { color:#8b949e; font-style:italic; }
+  mark { background:var(--marca); padding:0; }
+  tbody tr:hover { background:#fafbfc; }
+  .vacio { padding:2rem; text-align:center; color:var(--suave); }
+  @media (max-width: 760px) {
+    h1 { font-size:1.35rem; }
+    thead { display:none; }
+    table, tbody, tr, td { display:block; width:100%; }
+    tbody tr { border:1px solid var(--linea); border-radius:8px; margin-bottom:.9rem; padding:.35rem .2rem; }
+    td { border:0; padding:.35rem .7rem; }
+    td::before { content:attr(data-col); display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--suave); font-weight:600; }
+    #cuenta { margin-left:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="migas"><a href="../index.html">Edmundo Beteta</a> · Lecturas · <a href="../curso/clase1.html">Clase 1</a></div>
+  <h1>Matriz de literatura: bienes públicos</h1>
+  <p class="nota">Una fila por cada lectura sobre bienes públicos del curso de Economía Pública. «no lo dice» indica que el dato no aparece en el texto. Las citas son textuales y su página fue verificada contra el PDF; cuando el PDF no muestra el número de página impreso, se indica la página del archivo PDF.</p>
+  <p class="nota"><a href="matriz-bienes-publicos.csv">Descargar como CSV</a></p>
+</header>
+
+<div class="barra"><div class="barra-in">
+  <input type="search" id="buscar" placeholder="Buscar en toda la tabla…" aria-label="Buscar en toda la tabla">
+  <select id="orden" aria-label="Ordenar por">
+    <option value="autores_anio">Ordenar por autores</option>
+    <option value="anio">Ordenar por año</option>
+    <option value="pregunta">Ordenar por pregunta</option>
+    <option value="metodo">Ordenar por método</option>
+    <option value="datos_casos">Ordenar por datos o casos</option>
+    <option value="hallazgo">Ordenar por hallazgo</option>
+  </select>
+  <button type="button" id="sentido" aria-label="Cambiar sentido del orden">↑ Ascendente</button>
+  <label class="chk"><input type="checkbox" id="solo-nld"> Solo filas con «no lo dice»</label>
+  <button type="button" id="limpiar">Limpiar filtros</button>
+  <span id="cuenta" aria-live="polite"></span>
+</div></div>
+
+<main>
+  <table>
+    <colgroup><col class="c-aut"><col class="c-preg"><col class="c-met"><col class="c-dat"><col class="c-hall"><col class="c-cita"><col class="c-pag"></colgroup>
+    <thead>
+      <tr id="cabecera"></tr>
+      <tr class="filtros" id="filtros"></tr>
+    </thead>
+    <tbody id="cuerpo"></tbody>
+  </table>
+</main>
+
+<script>
+var DATOS = [{"autores_anio":"Berglas, E. y Pines, D. (1981)","titulo":"Clubs, local public goods and transportation models: A synthesis","pregunta":"Analizar los clubes, los bienes públicos locales y los modelos de transporte dentro de un modelo unificado y más general de asignación de recursos, derivando la asignación óptima, la tarificación y el tamaño del grupo que comparte la instalación; las condiciones bajo las cuales los precios óptimos generan superávit o déficit y bajo las cuales la provisión competitiva es eficiente; y si la segregación según gustos es eficiente con población heterogénea.","metodo":"Modelo teórico de asignación de recursos con bienes sujetos a congestión (maximización de utilidad sujeta a restricciones de producción y recursos, condiciones de optimalidad, teorema de la envolvente, funciones de costo y proposiciones con demostración formal).","datos_casos":"no lo dice (trabajo teórico; usa como ejemplos ilustrativos piscinas, carreteras, bibliotecas y parques, y aplica el modelo al transporte: carreteras de barrio, arterias principales y autopistas).","hallazgo":"Con un grupo de tamaño óptimo, los cobros por uso cubren exactamente el costo de la instalación y el mercado puede proveer eficientemente los bienes club, siendo la segregación de clubes según gustos Pareto-superior; en cambio, en comunidades óptimas con varios bienes públicos locales la tarificación óptima puede generar superávits y déficits (cuya suma debe igualarse, con la regla de Henry George como caso especial) y mezclar grupos socioeconómicos distintos puede ser óptimo.","cita":"the larger the number of local public goods, the larger the difference between classes in the quantity of different services demanded, and the smaller the difference in the quality demanded, the more likely that mixed communities will be optimal.","pagina":"p. 156","archivo":"Berglas.pdf"},{"autores_anio":"Bergstrom, T., Blume, L. y Varian, H. (1986)","titulo":"On the private provision of public goods","pregunta":"Estudiar un modelo general de provisión no cooperativa (contribuciones voluntarias) de un bien público: existencia y unicidad del equilibrio de Nash, sus propiedades y estática comparativa ante redistribuciones de riqueza, y en qué medida la provisión gubernamental del bien público desplaza (\u0027crowds out\u0027) las contribuciones privadas.","metodo":"Modelo teórico de teoría de juegos (equilibrio de Nash en contribuciones voluntarias), con teoremas y demostraciones formales (incluido el teorema de punto fijo de Brouwer) y análisis diagramático de elección del consumidor.","datos_casos":"no lo dice (trabajo teórico; menciona como ejemplos ilustrativos las donaciones a la caridad, los fondos de campaña de partidos políticos rivales, la redistribución voluntaria del ingreso dentro de familias y la literatura macroeconómica de neutralidad de Barro; cita evidencia empírica de otros autores, como Abrams y Schmitz (1978) y Roberts (1984) para Estados Unidos).","hallazgo":"Existe un equilibrio de Nash único; una redistribución pequeña de riqueza entre contribuyentes que no altere el conjunto de contribuyentes no cambia la provisión del bien público, pero redistribuciones mayores sí la cambian, y redistribuciones igualadoras tienden a reducirla. La provisión gubernamental financiada en parte con impuestos a no contribuyentes solo desplaza parcialmente las contribuciones privadas y aumenta la provisión total.","cita":"only a small subset of consumers will actually contribute to the public good, and changes in the wealth distribution will only have a significant effect on the provision of the public good if they change the composition of this contributing set.","pagina":"p. 3 del PDF","archivo":"Bergstrom et al.pdf"},{"autores_anio":"Laffont, J.-J. (1987)","titulo":"Incentives and the Allocation of Public Goods","pregunta":"Ofrecer una introducción al estudio de las propiedades de incentivos de los procesos de decisión colectiva (o de qué propiedades alcanzan dichos procesos sujetos a requisitos de compatibilidad de incentivos), como paso previo a una teoría que explique qué procesos de decisión colectiva se eligen; el capítulo no aborda cómo una sociedad selecciona un proceso compatible con incentivos.","metodo":"Revisión de literatura teórica con modelos formales de teoría de incentivos/diseño de mecanismos e implementación (equilibrio dominante, bayesiano-Nash, maximin, Nash y sus versiones locales), incluyendo demostraciones (p. ej., teorema de Gibbard-Satterthwaite) y el enfoque diferencial para construir mecanismos; análisis de procedimientos de planificación.","datos_casos":"no lo dice (revisión teórica sin datos). Ejemplos ilustrativos teóricos: subasta de Vickrey, economía de tres consumidores de Satterthwaite y Sonnenschein (1981), mecanismos Clarke-Groves-Vickrey, procedimiento de Bowen y procedimientos MDP.","hallazgo":"Sin restricciones sobre las preferencias la implementación en estrategias dominantes es esencialmente inalcanzable (Gibbard-Satterthwaite) y, con información descentralizada, no puede alcanzarse en general la optimalidad de Pareto, por lo que los requisitos de incentivos conducen a una teoría de segundo óptimo; aun así se ha avanzado en entender el problema del free-rider y en sentar las bases para construir mecanismos compatibles con incentivos, quedando abiertas su aplicación práctica y el problema de los costos de informarse.","cita":"some real progress has been achieved in the understanding of the difficulties raised by the free-rider problem and, more generally, by incentives constraints; the basic ideas leading to the construction of incentive compatible mechanisms have been laid out.","pagina":"p. 567","archivo":"Laffont allocation public goods.pdf"},{"autores_anio":"Oakland, W. H. (1987)","titulo":"Theory of Public Goods","pregunta":"Analizar la clase de bienes públicos o colectivos: derivar e interpretar las condiciones de eficiencia para bienes públicos puros, generalizarlas a casos intermedios (como externalidades), examinar cómo los arreglos de mercado privados proveen bienes públicos y discutir mecanismos alternativos para decidir sobre bienes públicos dentro del sector público.","metodo":"Revisión de literatura teórica con modelos formales de optimización (condición de Samuelson y sus extensiones: insumos públicos, tributación distorsionante, externalidades, congestión, clubes y bienes públicos locales) y análisis de la provisión privada y pública (mecanismos de revelación, votación, análisis costo-beneficio, mecanismo de Tiebout, modelos burocráticos).","datos_casos":"no lo dice (revisión teórica sin datos). Ejemplos ilustrativos: control de mosquitos en una isla con dos consumidores (tomado de Buchanan), gasto en defensa, contaminación del aire, humo de cigarrillo, fuegos artificiales, clubes (piscinas, campos de golf, cines, carreteras), parques urbanos, modelo de burocracia monopólica de Niskannen (así escrito en el texto) y modelo de fijación de agenda de Rosenthal y Romer.","hallazgo":"El concepto de bien público puro resulta robusto pese a su aparente estrechez (la regla de Samuelson se extiende a insumos públicos, externalidades y congestión); los mercados privados tienden a subproveer bienes públicos y a sobreproveer males públicos, mientras que los mecanismos del sector público (votación, mecanismos de revelación, Tiebout) y el comportamiento de los funcionarios presentan serias limitaciones, por lo que la política óptima debería formularse en términos de segundo óptimo incorporando el comportamiento político.","cita":"Because of these complexities, few generalizations can be made beyond the observation that private markets will tend to underprovide public goods and to overprovide public bads.","pagina":"p. 509","archivo":"Oakland public goods.pdf"},{"autores_anio":"Samuelson, P. A. (1955)","titulo":"Diagrammatic Exposition of a Theory of Public Expenditure","pregunta":"Presentar mediante diagramas bidimensionales una formulación esencialmente equivalente de las condiciones óptimas de su teoría matemática del gasto público (bienes de consumo público frente a privados) y discutir brevemente algunas críticas a esa teoría.","metodo":"Análisis diagramático (curvas de indiferencia, frontera de posibilidades de producción, frontera de utilidad y función de bienestar social) de un modelo teórico de caso polar con dos individuos, un bien privado y un bien público.","datos_casos":"no lo dice (trabajo teórico; usa como ejemplos ilustrativos el pan como bien privado y un circo al aire libre o la defensa nacional como bienes públicos, con dos individuos hipotéticos, \u0027Man 1\u0027 y \u0027Man 2\u0027).","hallazgo":"En el óptimo de Pareto con un bien público, el costo marginal social relativo debe igualar la suma de las tasas marginales de sustitución de todas las personas (suma vertical de curvas, a diferencia de los bienes privados); la elección entre los infinitos óptimos de Pareto requiere una función de bienestar social, y las construcciones de Lindahl y Bowen muestran el equilibrio pero por sí solas no permiten encontrarlo.","cita":"(ii) The Pareto-optimal condition, which makes relative marginal social cost equal to the sum of all persons\u0027 marginal rates of substitution, is already assured by virtue of the fact that bliss lies on the utility frontier.","pagina":"p. 353","archivo":"Samuelson-DiagrammaticExpositionTheory-1955.pdf"}];
+(function () {
+  "use strict";
+  var COLS = [
+    { k: "autores_anio", t: "Autores y año" },
+    { k: "pregunta", t: "Pregunta de investigación" },
+    { k: "metodo", t: "Método" },
+    { k: "datos_casos", t: "Datos o casos" },
+    { k: "hallazgo", t: "Hallazgo principal" },
+    { k: "cita", t: "Cita textual" },
+    { k: "pagina", t: "Página" }
+  ];
+  var NLD = "no lo dice";
+  var estado = { orden: "autores_anio", asc: true, q: "", col: {}, nld: false };
+
+  DATOS.forEach(function (d) {
+    var m = String(d.autores_anio).match(/(1[89]\d\d|20\d\d)/);
+    d.anio = m ? parseInt(m[1], 10) : 99999;
+    var p = String(d.pagina).match(/\d+/);
+    d.pagNum = p ? parseInt(p[0], 10) : 0;
+  });
+
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function resaltar(texto, q) {
+    var h = esc(texto);
+    if (!q) return h;
+    var n = norm(h), qq = norm(q), out = "", i = 0, j;
+    while ((j = n.indexOf(qq, i)) !== -1) { out += h.slice(i, j) + "<mark>" + h.slice(j, j + qq.length) + "</mark>"; i = j + qq.length; }
+    return out + h.slice(i);
+  }
+
+  var cab = document.getElementById("cabecera"), fil = document.getElementById("filtros");
+  COLS.forEach(function (c) {
+    var th = document.createElement("th");
+    th.setAttribute("scope", "col");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = esc(c.t) + ' <span class="flecha" data-k="' + c.k + '"></span>';
+    b.addEventListener("click", function () {
+      if (estado.orden === c.k) estado.asc = !estado.asc; else { estado.orden = c.k; estado.asc = true; }
+      sincronizar(); pintar();
+    });
+    th.appendChild(b); cab.appendChild(th);
+    var tf = document.createElement("th");
+    var inp = document.createElement("input");
+    inp.type = "search"; inp.placeholder = "Filtrar"; inp.setAttribute("aria-label", "Filtrar " + c.t);
+    inp.addEventListener("input", function () { estado.col[c.k] = inp.value; pintar(); });
+    tf.appendChild(inp); fil.appendChild(tf);
+  });
+
+  function clave(d, k) {
+    if (k === "anio") return d.anio;
+    if (k === "pagina") return d.pagNum;
+    return norm(d[k]);
+  }
+
+  function pintar() {
+    var q = estado.q.trim();
+    var filas = DATOS.filter(function (d) {
+      if (estado.nld && !COLS.some(function (c) { return String(d[c.k]).indexOf(NLD) !== -1; })) return false;
+      if (q && !COLS.some(function (c) { return norm(d[c.k]).indexOf(norm(q)) !== -1; }) && norm(d.titulo).indexOf(norm(q)) === -1) return false;
+      for (var k in estado.col) { var v = estado.col[k].trim(); if (v && norm(d[k]).indexOf(norm(v)) === -1) return false; }
+      return true;
+    });
+    filas.sort(function (a, b) {
+      var x = clave(a, estado.orden), y = clave(b, estado.orden);
+      if (estado.orden === "anio" && (x === 99999) !== (y === 99999)) return x === 99999 ? 1 : -1;
+      var r =(typeof x === "number") ? x - y : x.localeCompare(y, "es");
+      return estado.asc ? r : -r;
+    });
+    var html = filas.map(function (d) {
+      return "<tr>" + COLS.map(function (c) {
+        var v = String(d[c.k]), cls = v === NLD ? ' class="nolodice"' : (c.k === "cita" ? ' class="cita"' : "");
+        var cont = resaltar(c.k === "cita" && v !== NLD ? "“" + v + "”" : v, q || estado.col[c.k] || "");
+        if (c.k === "autores_anio") cont += '<span class="titulo">' + resaltar(d.titulo, q) + "</span>";
+        return '<td data-col="' + esc(c.t) + '"' + cls + ">" + cont + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    document.getElementById("cuerpo").innerHTML = html || '<tr><td class="vacio" colspan="7">Ningún texto coincide con los filtros.</td></tr>';
+    document.getElementById("cuenta").textContent = "Mostrando " + filas.length + " de " + DATOS.length + " textos";
+  }
+
+  function sincronizar() {
+    document.querySelectorAll(".flecha").forEach(function (s) {
+      s.textContent = s.getAttribute("data-k") === estado.orden ? (estado.asc ? "▲" : "▼") : "";
+    });
+    var sel = document.getElementById("orden");
+    if (sel.querySelector('option[value="' + estado.orden + '"]')) sel.value = estado.orden;
+    document.getElementById("sentido").textContent = estado.asc ? "↑ Ascendente" : "↓ Descendente";
+  }
+
+  document.getElementById("buscar").addEventListener("input", function (e) { estado.q = e.target.value; pintar(); });
+  document.getElementById("orden").addEventListener("change", function (e) { estado.orden = e.target.value; sincronizar(); pintar(); });
+  document.getElementById("sentido").addEventListener("click", function () { estado.asc = !estado.asc; sincronizar(); pintar(); });
+  document.getElementById("solo-nld").addEventListener("change", function (e) { estado.nld = e.target.checked; pintar(); });
+  document.getElementById("limpiar").addEventListener("click", function () {
+    estado.q = ""; estado.col = {}; estado.nld = false;
+    document.getElementById("buscar").value = ""; document.getElementById("solo-nld").checked = false;
+    fil.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+    pintar();
+  });
+
+  sincronizar(); pintar();
+})();
+</script>
+</body>
+</html>
