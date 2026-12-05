@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edmundo Beteta Obreros</title>
+<meta name="description" content="Edmundo Pablo Beteta Obreros, profesor del Departamento de Economía y de la Escuela de Gobierno y Políticas Públicas de la PUCP.">
+<style>
+  :root {
+    --texto: #1f2328;
+    --suave: #57606a;
+    --linea: #d8dee4;
+    --fondo: #ffffff;
+    --acento: #1f3a5f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--texto);
+    background: var(--fondo);
+  }
+  .contenedor { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  nav {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: .9rem;
+    border-bottom: 1px solid var(--linea);
+    position: sticky; top: 0; background: var(--fondo); z-index: 1;
+  }
+  nav ul {
+    list-style: none; margin: 0 auto; padding: .6rem 1.25rem;
+    max-width: 46rem; display: flex; gap: 1.1rem; overflow-x: auto; white-space: nowrap;
+  }
+  nav a { color: var(--suave); text-decoration: none; }
+  nav a:hover, nav a:focus { color: var(--acento); text-decoration: underline; }
+  header { display: flex; gap: 1.75rem; align-items: center; margin-bottom: 2rem; }
+  header img {
+    width: 9.5rem; height: 9.5rem; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    border: 1px solid var(--linea);
+  }
+  h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 .5rem; font-weight: normal; color: var(--acento); }
+  .afiliacion {
+    margin: 0; color: var(--suave);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .95rem; line-height: 1.5;
+  }
+  .afiliacion span { display: block; }
+  section { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--linea); scroll-margin-top: 3rem; }
+  h2 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--suave); margin: 0 0 1rem; font-weight: 600;
+  }
+  h3 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem; margin: 1.5rem 0 .5rem; font-weight: 600;
+  }
+  p { margin: 0 0 1rem; }
+  ul.lista { margin: 0; padding-left: 1.2rem; }
+  ul.lista li { margin-bottom: .35rem; }
+  ol.pubs { list-style: none; margin: 0; padding: 0; }
+  ol.pubs li { margin-bottom: .9rem; padding-left: 3.4rem; position: relative; }
+  ol.pubs .anio {
+    position: absolute; left: 0; top: 0; color: var(--suave);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .9rem; line-height: 1.75;
+  }
+  .nota { color: var(--suave); font-size: .95rem; }
+  details { margin-top: 1rem; }
+  summary {
+    cursor: pointer; color: var(--acento);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .95rem; margin-bottom: 1rem;
+  }
+  .curso { margin-bottom: 1rem; }
+  .curso strong { display: block; font-weight: 600; }
+  .curso span { color: var(--suave); font-size: .95rem; }
+  a { color: var(--acento); overflow-wrap: anywhere; }
+  footer {
+    margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--linea);
+    color: var(--suave); font-size: .85rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (max-width: 560px) {
+    .contenedor { padding-top: 1.75rem; }
+    header { flex-direction: column; text-align: center; gap: 1rem; }
+    header img { width: 8rem; height: 8rem; }
+    h1 { font-size: 1.6rem; }
+    ol.pubs li { padding-left: 0; }
+    ol.pubs .anio { position: static; display: block; line-height: 1.4; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <ul>
+    <li><a href="#presentacion">Presentación</a></li>
+    <li><a href="#investigacion">Investigación</a></li>
+    <li><a href="#publicaciones">Publicaciones</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<main class="contenedor">
+
+  <header>
+    <img src="foto.jpg" alt="Fotografía de Edmundo Beteta Obreros" width="600" height="600">
+    <div>
+      <h1>Edmundo Pablo Beteta Obreros</h1>
+      <p class="afiliacion">
+        <span>Profesor del Departamento de Economía y de la Escuela de Gobierno y Políticas Públicas</span>
+        <span>Director Ejecutivo del Centro de Consultoría y Servicios Integrados INNOVAPUCP</span>
+        <span>Pontificia Universidad Católica del Perú</span>
+      </p>
+    </div>
+  </header>
+
+  <section id="presentacion">
+    <h2>Presentación</h2>
+    <p>Economista de la Pontificia Universidad Católica del Perú, Master of Arts in Economics de Georgetown University y Maestro en Gobierno y Políticas Públicas de la PUCP. Tiene más de veinticinco años de experiencia en investigación, docencia y consultoría en políticas sociales, economía de la salud, finanzas públicas y métodos de evaluación de políticas públicas. Ha trabajado en los gobiernos de Chile y Perú, y ha sido Profesor e Investigador Asociado en el Departamento de Economía de la Universidad de Chile.</p>
+  </section>
+
+  <section id="investigacion">
+    <h2>Líneas de investigación</h2>
+    <ul class="lista">
+      <li>Políticas sociales</li>
+      <li>Economía de la salud</li>
+      <li>Finanzas públicas</li>
+      <li>Métodos de evaluación de políticas públicas</li>
+    </ul>
+  </section>
+
+  <section id="publicaciones">
+    <h2>Publicaciones</h2>
+
+    <ol class="pubs">
+      <li><span class="anio">2024</span>Capítulo “Salud”, en coautoría con Duryea, S., Martínez, C. y Pereira, M. A. En Duryea, S., Martínez, C. y Pereira, M. A. <em>Sembrar inclusión: qué sabemos y qué falta por saber sobre políticas de discapacidad</em>. Banco Interamericano de Desarrollo. <a href="https://doi.org/10.18235/0013268">https://doi.org/10.18235/0013268</a></li>
+      <li><span class="anio">2022</span>“Los desafíos del sector salud”. Coautora: Andrea Olivares. <em>Revista Fabricum</em>, N° 1, julio 2022. Departamento de Ingeniería, Pontificia Universidad Católica del Perú. <a href="https://repositorio.pucp.edu.pe/index/handle/123456789/186934">https://repositorio.pucp.edu.pe/index/handle/123456789/186934</a></li>
+      <li><span class="anio">2021</span>“Perspectivas del aseguramiento universal en salud”. En Tanaka, M. (ed.), <em>2021: Las elecciones y el Bicentenario ¿Oportunidades desperdiciadas o aprovechadas?</em> Lima: Pontificia Universidad Católica del Perú, Fondo Editorial. <a href="https://doi.org/10.18800/978-612-317-664-8.009">https://doi.org/10.18800/978-612-317-664-8.009</a></li>
+      <li><span class="anio">2020</span>Francke, P.; Beteta, E.; Petrera, M.; Cotlear, D.; Dargent, E.; Rousseau, S.; Yon, C.; Daniel, R. y Gianella, C. <em>Fortalecer el sistema de salud público para la equidad en salud: una necesidad impostergable</em>. CISEPA, Pontificia Universidad Católica del Perú.</li>
+      <li><span class="anio">2020</span><em>Las patologías del sistema de salud peruano</em>. Coautores: Durand, F.; Salcedo, E.; Elorreaga, O. y Gianella, C. Lima: Pontificia Universidad Católica del Perú, Fondo Editorial y Oxfam América.</li>
+      <li><span class="anio">2020</span>“Un breve diagnóstico institucional del SIS”. Coautor: Elorreaga, O. En Durand, F.; Salcedo, E.; Beteta, E.; Elorreaga, O. y Gianella, C., <em>Las patologías del sistema de salud peruano</em>. Lima: Pontificia Universidad Católica del Perú, Fondo Editorial y Oxfam América.</li>
+      <li><span class="anio">2020</span>“En busca de un seguro público de salud comprador: el caso del SIS”. Coautor: Oliver Elorreaga. <em>Revista Económica</em>, N° 11, noviembre 2020. <a href="https://revistas.pucp.edu.pe/index.php/economica/article/view/24526">https://revistas.pucp.edu.pe/index.php/economica/article/view/24526</a></li>
+      <li><span class="anio">2019</span>“Improving well-being through mobile money: a replication study in Niger”. Coautores: Meneses, J.; Ventura, E.; Elorreaga, O.; Huaroto, C. y Aguilar, G. <em>Journal of Development Effectiveness</em>, Vol. 11, N° 4.</li>
+      <li><span class="anio">2018</span>“Derechos ciudadanos y decisiones informadas en salud”. Documento de Trabajo, Confederación Nacional de Instituciones Empresariales Privadas (CONFIEP).</li>
+      <li><span class="anio">2017</span>“Notas sobre la política económica de crecimiento con equidad en Chile 1990-2010”. En Panfichi, A. y Venero (coords.), <em>La frontera disputada. La ruta a la sentencia de La Haya</em>. Pontificia Universidad Católica del Perú, Fondo Editorial. <a href="https://doi.org/10.18800/9786123172497.007">https://doi.org/10.18800/9786123172497.007</a></li>
+      <li><span class="anio">2017</span>“Aplicación de una metodología para el análisis de las desigualdades socioeconómicas en acceso a servicios de salud y educación en Perú en 2005-2012”. Coautor: Juan Manuel del Pozo. En Rodríguez, J. y Francke, P. (eds.), <em>Exclusión e inclusión social en el Perú. Logros y desafíos para el desarrollo</em>. Pontificia Universidad Católica del Perú, Fondo Editorial. <a href="https://doi.org/10.18800/9786123172541.003">https://doi.org/10.18800/9786123172541.003</a></li>
+      <li><span class="anio">2016</span>“Evaluación de efectos locales de la minería en empleo y medio ambiente en Perú”. Coautores: Ángel Guillén y Daniel Hurtado. Red Sudamericana de Economía Aplicada.</li>
+      <li><span class="anio">2014</span>“Aplicación de una metodología para el análisis de las desigualdades socioeconómicas en acceso a servicios de salud y educación en Perú en 2005-2012”. Coautor: Juan Manuel del Pozo. Documento de Trabajo N° 388, Departamento de Economía, Pontificia Universidad Católica del Perú.</li>
+      <li><span class="anio">2014</span>“Evaluación de los Convenios de Gestión para la Transferencia Capitada del Seguro Integral de Salud a las Regiones”. Documento de Trabajo, Banco Mundial, Lima.</li>
+      <li><span class="anio">2013</span>“Evaluación del diseño e implementación del nuevo código procesal penal”. Coautores: Mario Rodríguez y Carlos Maillard. Encargado por el Ministerio de Economía y Finanzas con financiamiento de la Agencia de Cooperación Alemana GIZ. <a href="http://www.mef.gob.pe/contenidos/presu_publ/ppr/eval_indep/2013_codigo_procesal.pdf">http://www.mef.gob.pe/contenidos/presu_publ/ppr/eval_indep/2013_codigo_procesal.pdf</a></li>
+      <li><span class="anio">2013</span>“Inclusión social y acceso a servicios de salud”. Coautor: Juan Manuel del Pozo. En Aramburú, C. (ed.), <em>Políticas sociales en el Perú</em>. Departamento de Ciencias Sociales, Pontificia Universidad Católica del Perú.</li>
+      <li><span class="anio">2013</span>“Application of a method for the analysis of socioeconomic inequalities in access to health and education services in Peru, 2005-2012”. Coautor: Juan Manuel del Pozo. Presentado en la <em>XXI Annual Meeting of the LACEA/IADB/WB/UNDP Research Network on Inequality and Poverty (NIP)</em>, Universidad Iberoamericana, Ciudad de México, 30 de octubre de 2013.</li>
+      <li><span class="anio">2013</span>“Reforma de la Gestión Financiera basada en Desempeño en la Pontificia Universidad Católica del Perú (PUCP)”. Coautor: José Távara. En Proyecto Suma (ed.), <em>I Conferencia Internacional de Gestión Financiera de Instituciones de Educación Superior</em>. Proyecto Suma (proyecto Alfa III de la Unión Europea), Universidad Industrial de Santander y Tecnológico de Costa Rica.</li>
+      <li><span class="anio">2010</span>“Determinantes del Uso y Abuso de Licencias Médicas en Chile”. Coautor: Manuel Willington. Documento de Investigación N° 251, Facultad de Economía y Negocios, Universidad Alberto Hurtado. Segundo lugar en el Premio Internacional a la Investigación en Seguridad Social 2010 de la Conferencia Interamericana de Seguridad Social.</li>
+      <li><span class="anio">2009</span>“Planes Mínimos Obligatorios en Mercados de Seguros de Salud Segmentados”. Coautor: Manuel Willington. <em>Estudios de Economía</em>, Vol. 36, N° 2, diciembre 2009, pp. 217-241.</li>
+      <li><span class="anio">2009</span>“Usos y ¿abusos? de las licencias médicas”. Coautor: Manuel Willington. Facultad de Economía y Negocios, Universidad Alberto Hurtado. Serie Observatorio Económico N° 35, octubre.</li>
+    </ol>
+
+    <details>
+      <summary>Publicaciones anteriores (1991–2007)</summary>
+      <ol class="pubs">
+        <li><span class="anio">2007</span>“Planes Mínimos en Mercados de Seguros de Salud Segmentados”. Coautor: Manuel Willington. Documento de Investigación N° 198, Facultad de Economía y Negocios, Universidad Alberto Hurtado.</li>
+        <li><span class="anio">2005</span>“Two decades of health reform in Chile: Achievements and persistent challenges”. Coautora: Annick Manuel (OMS). Sociedad Iberoamericana de Información Científica, junio 2005.</li>
+        <li><span class="anio">2005</span>“El proceso presupuestario en Chile: marco legal, actores institucionales, principales aspectos de modernización”. Dirección de Presupuestos, Ministerio de Hacienda de Chile – Banco Interamericano de Desarrollo.</li>
+        <li><span class="anio">2003</span>“Índice Latinoamericano de Transparencia Presupuestaria. El caso de Chile”. Departamento de Economía, Universidad de Chile.</li>
+        <li><span class="anio">2003</span>“Crecimiento del Gasto en Salud en Chile: ¿estamos ante un problema?”. Corporación Expansiva. Serie En Foco, N° 13. Santiago, Chile.</li>
+        <li><span class="anio">2003</span>“Actores Políticos en la Reforma del Sector Público de Salud de Chile”. Mimeo.</li>
+        <li><span class="anio">2002</span>“Análisis de factibilidad política de la Reforma al Sistema de Seguros de Salud en Chile”. Coautores: M. Valenzuela y M. Díaz. Mimeo. Organización Mundial de la Salud.</li>
+        <li><span class="anio">2001</span>“Identificación de áreas relevantes para la introducción de Tecnologías de Información en Sectores Sociales: Salud y Educación”. Coautor: O. Larrañaga. Mimeo. Departamento de Economía, estudio realizado para la Subsecretaría de Telecomunicaciones de Chile.</li>
+        <li><span class="anio">2000</span>“Evaluación del Proceso de Reforma del Sector Público de Salud Chileno. Una Experiencia de 20 Años: Lecciones de Política. Resumen”. Coautores: M. Cabezas, C. Oyarzo y R. Sanhueza. En Martinic, S. (ed.), <em>Reformas de la Política Social en América Latina: Resultados y Perspectivas</em>. CIDE e ILADES. Santiago, Chile.</li>
+        <li><span class="anio">1999</span>“Gestión de Producción y Tecnologías”. En Universidad de Chile – Orbi Consultores, <em>Curso de Desarrollo Gerencial, Diploma en Administración de Empresas</em> (curso en CD-ROM).</li>
+        <li><span class="anio">1999</span>“Mujeres Pobres en Trabajos Precarios”. Universidad de Chile – Consejo Nacional para la Superación de la Pobreza – Ministerio de Planificación (MIDEPLAN). Mimeo.</li>
+        <li><span class="anio">1999</span>“Evaluación del Proceso de Reforma del Sector Público de Salud Chileno: Una Experiencia de 20 Años”. Coautores: M. Cabezas, C. Oyarzo y R. Sanhueza. En Martinic, S.; Aedo, C. y Corvalán, J. (eds.), <em>Reformas en Educación y Salud en América Latina y el Caribe</em>. CIDE e ILADES. Santiago, Chile.</li>
+        <li><span class="anio">1998</span>“Contexto Político de la Reforma del Sector Público de Salud en Chile: Análisis del Rol de los Actores”. Mimeo. Financiado por el BID/IDRC.</li>
+        <li><span class="anio">1998</span>“Economía de la Salud”. Coautores: César Oyarzo y Gonzalo Sanhueza. Material docente, Programa Interfacultades en Administración de Salud (PIAS), Universidad de Chile.</li>
+        <li><span class="anio">1997</span>“La Competencia Administrada en Salud: tendencias internacionales y su impacto en Chile”. Coautor: César Oyarzo. Mimeo.</li>
+        <li><span class="anio">1997</span>“Fortalezas y Debilidades para los Establecimientos Hospitalarios: la visión de los Directivos”. <em>Revista Administración en Salud</em> 32, Programa Interfacultades de Administración en Salud, Universidad de Chile.</li>
+        <li><span class="anio">1997</span>“Amenazas y Oportunidades para los Establecimientos Hospitalarios: la visión de los Directivos”. <em>Revista Administración en Salud</em> 31, Programa Interfacultades de Administración en Salud, Universidad de Chile.</li>
+        <li><span class="anio">1997</span>“Regulación de Servicios Públicos: La experiencia chilena en el sector electricidad y comunicaciones”. Comisión Andina de Juristas. Lima, Perú.</li>
+        <li><span class="anio">1995</span>“Intermediación Financiera y Desarrollo Rural: La experiencia del CEDEP en el Callejón de Huaylas”. Centro de Estudios para el Desarrollo y la Participación, Lima, Perú.</li>
+        <li><span class="anio">1993</span>“Evolución de los precios de bienes y servicios informales durante 1992”. En <em>Desarrollo Social</em>, Boletín del Taller de Políticas y Desarrollo Social – Fundación Ford. Año 1, N° 3-4. Lima, Perú.</li>
+        <li><span class="anio">1993</span>“La Seguridad Alimentaria en el Perú: Límites y Posibilidades”. En <em>Socialismo y Participación</em>, N° 63. Lima, Perú.</li>
+        <li><span class="anio">1992</span>“Poder de compra de las remuneraciones durante la actual administración”. En <em>Desarrollo Social</em>, Boletín del Taller de Políticas y Desarrollo Social – Fundación Ford. Año 1, N° 1. Lima, Perú.</li>
+        <li><span class="anio">1991</span>“Consecuencias Sociales del Programa de Estabilización”. Coautor: Juan Chacaltana. En <em>Socialismo y Participación</em>, N° 55. Lima, Perú.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="cursos">
+    <h2>Cursos que dicto</h2>
+    <p class="nota">Pontificia Universidad Católica del Perú</p>
+
+    <div class="curso">
+      <strong>Introducción a la Microeconomía</strong>
+      <span>Facultad de Estudios Generales Letras (2024, 2025, 2026)</span>
+    </div>
+    <div class="curso">
+      <strong>Economía Pública</strong>
+      <span>Maestría en Economía, Facultad de Ciencias Sociales. Módulo Economía Pública Local y Descentralización (2025, 2026); Módulo Externalidades y Bienes Públicos (2025)</span>
+    </div>
+    <div class="curso">
+      <strong>Monitoreo y Evaluación de Políticas Públicas</strong>
+      <span>Maestría en Gobierno y Políticas Públicas, Escuela de Gobierno y Políticas Públicas (2019, 2020, 2021, 2024, 2025, 2026)</span>
+    </div>
+    <div class="curso">
+      <strong>Ciencias del Comportamiento Aplicadas a la Gestión Pública</strong>
+      <span>Programa de Gobernabilidad, Gerencia Política y Gestión Pública, Escuela de Gobierno y Políticas Públicas, en convenio con el Banco de Desarrollo de América Latina-CAF (2022, 2023, 2024, 2025)</span>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>Pontificia Universidad Católica del Perú<br>
+      Correo: <a href="mailto:ebeteta@pucp.edu.pe">ebeteta@pucp.edu.pe</a></p>
+  </section>
+
+  <footer>Edmundo Pablo Beteta Obreros · Pontificia Universidad Católica del Perú</footer>
+
+</main>
+</body>
+</html>
