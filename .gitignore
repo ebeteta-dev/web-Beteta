@@ -1,1 +1,3 @@
 insumos/
+# Los PDF de lecturas y curso son material con derechos de autor: no se publican
+*.pdf
